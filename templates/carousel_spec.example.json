@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "output_dir": "workspace/content/2026-08-24/demo/carousel",
+  "caption": "Save this carousel and check the same setup on your own chart. Educational content only.",
+  "shared": {
+    "canvas": {"width": 1080, "height": 1080, "dpi": 150},
+    "brand": {"name": "YOUR FOREX BRAND", "handle": "@yourforexbrand"},
+    "colors": {
+      "ink": "#111318",
+      "bull": "#169B55",
+      "bear": "#E3342F",
+      "accent": "#D61F1F",
+      "support": "#99EE83"
+    }
+  },
+  "slides": [
+    {
+      "title": "GOOD SETUP",
+      "subtitle": "BREAK → RETEST → CONTINUATION",
+      "series": {
+        "anchors": [126, 121, 124, 113, 110, 114, 100],
+        "candles_per_leg": 5,
+        "volatility": 0.55,
+        "seed": 7
+      },
+      "annotations": {
+        "zones": [
+          {"start_index": 0, "end_index": 23, "price": 110.5, "height": 1.2, "color": "#99EE83", "label": "SUPPORT ZONE"}
+        ],
+        "trendlines": [
+          {"start_index": 2, "start_price": 127, "end_index": 26, "end_price": 113}
+        ],
+        "labels": [
+          {"index": 8, "price": 125, "text": "LH"},
+          {"index": 18, "price": 116, "text": "LH"}
+        ],
+        "circles": [
+          {"index": 24, "price": 112, "radius_x": 2.8, "radius_y": 2.4, "color": "#D61F1F"}
+        ],
+        "arrows": [
+          {"from_index": 16, "from_price": 117, "to_index": 21, "to_price": 110.5, "text": "BREAK"},
+          {"from_index": 27, "from_price": 118, "to_index": 24, "to_price": 112, "text": "RETEST"},
+          {"from_index": 27, "from_price": 108, "to_index": 30, "to_price": 100, "text": "MOVE DOWN"}
+        ]
+      },
+      "inset": {
+        "title": "DESCENDING STRUCTURE",
+        "points": [[0, 0.9], [1, 0.2], [2, 0.75], [3, 0.25], [4, 0.6], [5, 0.22], [6, 0.45], [7, 0.02]],
+        "support": 0.22
+      }
+    },
+    {
+      "title": "SUPPLY & DEMAND",
+      "subtitle": "THE DIFFERENCE TO SUPPORT & RESISTANCE",
+      "layout": {"chart_rect": [0.08, 0.19, 0.84, 0.48]},
+      "copy_blocks": [
+        {
+          "x": 0.08,
+          "y": 0.80,
+          "text": "Support and resistance show repeated reaction areas. Supply and demand focus on the base before an impulsive move.",
+          "max_chars": 62,
+          "size": 8.7
+        }
+      ],
+      "series": {
+        "anchors": [100, 108, 104, 116, 107, 114, 106, 118],
+        "candles_per_leg": 4,
+        "volatility": 0.55,
+        "seed": 11
+      },
+      "annotations": {
+        "zones": [
+          {"start_index": 1, "end_index": 27, "price": 106, "height": 1.2, "color": "#99EE83", "label": "DEMAND / SUPPORT"},
+          {"start_index": 11, "end_index": 27, "price": 115, "height": 1.2, "color": "#F4A3A3", "label": "SUPPLY / RESISTANCE"}
+        ],
+        "circles": [
+          {"index": 7, "price": 106, "radius_x": 1.5, "radius_y": 1.2, "color": "#169B55"},
+          {"index": 18, "price": 115, "radius_x": 1.5, "radius_y": 1.2, "color": "#D61F1F"}
+        ]
+      }
+    },
+    {
+      "title": "BREAKOUT SIGNAL",
+      "subtitle": "SHRINKING TIME BETWEEN PRICE TOUCHES",
+      "layout": {"chart_rect": [0.08, 0.22, 0.84, 0.52]},
+      "copy_blocks": [
+        {
+          "x": 0.5,
+          "y": 0.79,
+          "ha": "center",
+          "text": "More frequent resistance tests can signal pressure building before a breakout.",
+          "max_chars": 55,
+          "size": 9
+        }
+      ],
+      "series": {
+        "anchors": [99, 110, 102, 110, 105, 110, 108, 116],
+        "candles_per_leg": 4,
+        "volatility": 0.35,
+        "seed": 21
+      },
+      "annotations": {
+        "zones": [
+          {"start_index": 0, "end_index": 24, "price": 110, "height": 0.8, "color": "#E8E8E8", "label": "RESISTANCE"}
+        ],
+        "labels": [
+          {"index": 4, "price": 111.2, "text": "13 DAYS", "size": 8},
+          {"index": 12, "price": 111.2, "text": "8 DAYS", "size": 8},
+          {"index": 19, "price": 111.2, "text": "4 DAYS", "size": 8}
+        ],
+        "arrows": [
+          {"from_index": 21, "from_price": 113, "to_index": 25, "to_price": 116, "text": "BREAKOUT", "color": "#169B55"}
+        ]
+      }
+    },
+    {
+      "title": "SAVE THIS SETUP",
+      "subtitle": "YOUR BREAKOUT CHECKLIST",
+      "layout": {"chart_rect": [0.18, 0.23, 0.64, 0.36]},
+      "copy_blocks": [
+        {
+          "x": 0.5,
+          "y": 0.80,
+          "ha": "center",
+          "text": "1. Mark the level  2. Count the tests  3. Wait for a close  4. Define invalidation",
+          "max_chars": 48,
+          "size": 10
+        },
+        {
+          "x": 0.5,
+          "y": 0.16,
+          "ha": "center",
+          "text": "Save this post and compare it with your next chart.",
+          "max_chars": 52,
+          "size": 9
+        }
+      ],
+      "series": {
+        "anchors": [102, 110, 105, 110, 108, 115],
+        "candles_per_leg": 4,
+        "volatility": 0.35,
+        "seed": 31
+      },
+      "annotations": {
+        "zones": [
+          {"start_index": 0, "end_index": 17, "price": 110, "height": 0.8, "color": "#E8E8E8", "label": "KEY LEVEL"}
+        ],
+        "arrows": [
+          {"from_index": 14, "from_price": 112.5, "to_index": 18, "to_price": 115, "text": "CONFIRMED", "color": "#169B55"}
+        ]
+      }
+    }
+  ]
+}

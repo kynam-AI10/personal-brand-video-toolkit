@@ -1,0 +1,9 @@
+{
+  "scenes": [
+    {"label": "hook", "text": "You do not need an expensive footprint chart to read the pressure behind price."},
+    {"label": "accuracy", "text": "Regular candles do not show true bid and ask order flow, but they do show the footprint it leaves behind."},
+    {"label": "framework", "text": "Look for this three-step sequence. First, compression: small candles overlap near a key level. Second, displacement: one strong candle closes outside the range. Third, a retest returns to the broken zone but cannot reclaim it."},
+    {"label": "execution", "text": "That failed reclaim is your confirmation that pressure may still favor the breakout direction. Wait for confirmation, place invalidation beyond the retest, and never chase the first breakout candle."},
+    {"label": "outro", "text": "Save this three-step checklist and follow your channel for practical Forex lessons."}
+  ]
+}

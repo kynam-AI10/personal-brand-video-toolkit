@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forex Competitor Research"
+  short_description: "Apify research gate for Forex video ideas"
+  default_prompt: "Use $forex-competitor-research to refresh global Forex competitor research and create a content brief."

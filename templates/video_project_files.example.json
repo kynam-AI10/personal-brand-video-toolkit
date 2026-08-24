@@ -1,0 +1,13 @@
+{
+  "broll_slots": {
+    "slots": [
+      {"name": "slot_01_hook", "start": 0.0, "end": 4.8, "type": "chart"},
+      {"name": "slot_02_retest", "start": 4.8, "end": 11.2, "type": "chart"}
+    ]
+  },
+  "text_overlays": {
+    "overlays": [
+      {"text": "THE BREAK IS\nNOT THE ENTRY", "start": 0.1, "end": 3.2, "color": "yellow"}
+    ]
+  }
+}

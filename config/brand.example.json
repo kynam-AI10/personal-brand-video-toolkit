@@ -1,0 +1,21 @@
+{
+  "channel_name": "YOUR FOREX BRAND",
+  "handle": "@yourforexbrand",
+  "language": "en",
+  "audience": "Global beginner and intermediate forex traders",
+  "cta": "Follow for practical forex lessons.",
+  "video": {
+    "width": 720,
+    "height": 1280,
+    "speed": 1.2,
+    "max_final_seconds": 60
+  },
+  "visual": {
+    "background": "#FFFFFF",
+    "ink": "#111318",
+    "bull": "#16A05D",
+    "bear": "#E3342F",
+    "support": "#99EE83",
+    "accent": "#D61F1F"
+  }
+}

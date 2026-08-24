@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forex Broll Image"
+  short_description: "Annotated Forex chart B-roll generator"
+  default_prompt: "Use $forex-broll-image to create a vertical annotated candlestick B-roll image for this narration."

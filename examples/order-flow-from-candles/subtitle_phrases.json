@@ -1,0 +1,11 @@
+[
+  {"spoken": "You do not need an expensive footprint chart to read the pressure behind price.", "display": "You do not need an expensive footprint chart to read the pressure behind price."},
+  {"spoken": "Regular candles do not show true bid and ask order flow, but they do show the footprint it leaves behind.", "display": "Regular candles do not show true bid/ask order flow, but they show the footprint it leaves behind."},
+  {"spoken": "Look for this three-step sequence.", "display": "Look for this 3-step sequence."},
+  {"spoken": "First, compression: small candles overlap near a key level.", "display": "1. COMPRESSION — small candles overlap near a key level."},
+  {"spoken": "Second, displacement: one strong candle closes outside the range.", "display": "2. DISPLACEMENT — one strong candle closes outside the range."},
+  {"spoken": "Third, a retest returns to the broken zone but cannot reclaim it.", "display": "3. FAILED RETEST — price cannot reclaim the broken zone."},
+  {"spoken": "That failed reclaim is your confirmation that pressure may still favor the breakout direction.", "display": "The failed reclaim confirms pressure may still favor the breakout."},
+  {"spoken": "Wait for confirmation, place invalidation beyond the retest, and never chase the first breakout candle.", "display": "Wait for confirmation. Invalidate beyond the retest. Never chase."},
+  {"spoken": "Save this three-step checklist and follow your channel for practical Forex lessons.", "display": "Save the checklist and follow for practical Forex lessons."}
+]

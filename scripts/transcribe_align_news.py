@@ -1,3 +1,4 @@
+import argparse
 import json
 import re
 import sys
@@ -54,11 +55,11 @@ def wrap_caption(value: str, max_chars=30) -> str:
     return r"\N".join(lines)
 
 
-def transcribe_words(audio_path: str, model_name: str = "base"):
+def transcribe_words(audio_path: str, model_name: str = "base", language: str = "auto"):
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
     segments, _ = model.transcribe(
         audio_path,
-        language="vi",
+        language=None if language == "auto" else language,
         vad_filter=True,
         word_timestamps=True,
         beam_size=5,
@@ -128,18 +129,23 @@ def write_ass(aligned, output_path: str):
 
 
 def main():
-    audio_path = sys.argv[1]
-    phrase_path = sys.argv[2]
-    output_json = sys.argv[3]
-    output_ass = sys.argv[4]
-    raw_output = sys.argv[5]
-    model_name = sys.argv[6] if len(sys.argv) > 6 else "base"
-    phrases = json.loads(Path(phrase_path).read_text(encoding="utf-8"))
-    words, transcript = transcribe_words(audio_path, model_name)
-    Path(raw_output).write_text(transcript, encoding="utf-8")
+    parser = argparse.ArgumentParser(description="Transcribe and align subtitle phrases")
+    parser.add_argument("audio_path")
+    parser.add_argument("phrase_path")
+    parser.add_argument("output_json")
+    parser.add_argument("output_ass")
+    parser.add_argument("raw_output")
+    parser.add_argument("model_name", nargs="?", default="base", help="Legacy positional Whisper model")
+    parser.add_argument("--model", dest="model_override", help="Whisper model name")
+    parser.add_argument("--language", default="auto", help="ISO language code such as en or vi; default auto")
+    args = parser.parse_args()
+    model_name = args.model_override or args.model_name
+    phrases = json.loads(Path(args.phrase_path).read_text(encoding="utf-8"))
+    words, transcript = transcribe_words(args.audio_path, model_name, args.language)
+    Path(args.raw_output).write_text(transcript, encoding="utf-8")
     aligned = align_phrases(words, phrases)
-    Path(output_json).write_text(json.dumps(aligned, ensure_ascii=False, indent=2), encoding="utf-8")
-    write_ass(aligned, output_ass)
+    Path(args.output_json).write_text(json.dumps(aligned, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_ass(aligned, args.output_ass)
     print(f"Aligned {len(aligned)} subtitle phrases")
     print(f"Minimum match score: {min(item['match_score'] for item in aligned):.3f}")
 

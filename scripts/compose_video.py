@@ -10,6 +10,9 @@ Usage:
 """
 
 import sys, os, json, subprocess, shutil
+from dotenv import load_dotenv
+
+load_dotenv()
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8")
@@ -116,7 +119,21 @@ def wrap_overlay_text(text: str, max_chars_per_line: int = 16) -> str:
 BAND_Y = int(H * 0.14)  # top of the dark banner band
 BAND_H = 195             # fixed band height, fits up to 2 lines at fontsize 60
 STRIPE_W = 10             # left accent stripe width
-FONT_BOLD = "C\\:/Windows/Fonts/Montserrat-ExtraBold.ttf"
+def ffmpeg_font_path() -> str:
+    """Resolve a portable drawtext font path and escape the Windows drive colon."""
+    configured = os.getenv("VIDEO_FONT_BOLD", "").strip()
+    candidates = [
+        configured,
+        r"C:\Windows\Fonts\Montserrat-ExtraBold.ttf",
+        "/usr/share/fonts/truetype/montserrat/Montserrat-ExtraBold.ttf",
+        "/Library/Fonts/Montserrat-ExtraBold.ttf",
+    ]
+    for candidate in candidates:
+        if candidate and os.path.exists(candidate):
+            return os.path.abspath(candidate).replace("\\", "/").replace(":", "\\:")
+    raise FileNotFoundError(
+        "Montserrat ExtraBold was not found. Set VIDEO_FONT_BOLD in .env or the shell environment."
+    )
 
 
 def build_text_overlay_filters(text_overlays: list[dict], prev_label: str) -> tuple[list[str], str]:
@@ -128,6 +145,7 @@ def build_text_overlay_filters(text_overlays: list[dict], prev_label: str) -> tu
     auto-wrapped. NOTE: avoid scheduling overlays during a chart B-roll slot
     that already has its own baked-in title text - causes overlap/redundancy."""
     parts = []
+    font_bold = ffmpeg_font_path()
     for i, ov in enumerate(text_overlays):
         color = OVERLAY_COLORS.get(ov.get("color", "yellow"), OVERLAY_COLORS["yellow"])
         raw = wrap_overlay_text(ov["text"].upper())
@@ -158,7 +176,7 @@ def build_text_overlay_filters(text_overlays: list[dict], prev_label: str) -> tu
         )
         # 3) text, left-aligned past the stripe, vertically centered in the band
         parts.append(
-            f"[{stripe_label}]drawtext=text='{text}':fontfile='{FONT_BOLD}':fontsize=60:fontcolor={color}:"
+            f"[{stripe_label}]drawtext=text='{text}':fontfile='{font_bold}':fontsize=60:fontcolor={color}:"
             f"expansion=none:"
             f"borderw=5:bordercolor=black@0.95:"
             f"shadowcolor=black@0.75:shadowx=3:shadowy=3:"

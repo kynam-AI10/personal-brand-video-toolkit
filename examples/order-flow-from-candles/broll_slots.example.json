@@ -1,0 +1,9 @@
+{
+  "_note": "Replace these example boundaries with timestamps aligned from the rendered voice.",
+  "slots": [
+    {"name": "slot_01_footprint", "start": 3.54, "end": 8.60, "type": "chart"},
+    {"name": "slot_02_compression", "start": 8.60, "end": 13.44, "type": "chart"},
+    {"name": "slot_03_displacement", "start": 13.44, "end": 16.66, "type": "chart"},
+    {"name": "slot_04_failed_retest", "start": 16.66, "end": 27.82, "type": "chart"}
+  ]
+}

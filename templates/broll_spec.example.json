@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "output": "workspace/charts/demo/good_setup.png",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "dpi": 160
+  },
+  "title": "GOOD SETUP",
+  "subtitle": "BREAK → RETEST → CONTINUATION",
+  "brand": {
+    "name": "YOUR FOREX BRAND",
+    "handle": "@yourforexbrand"
+  },
+  "series": {
+    "anchors": [128, 124, 126, 119, 122, 113, 108, 111, 101, 104, 91],
+    "candles_per_leg": 5,
+    "volatility": 0.65,
+    "seed": 7
+  },
+  "annotations": {
+    "zones": [
+      {
+        "start_index": 0,
+        "end_index": 38,
+        "price": 108.5,
+        "height": 1.4,
+        "color": "#99EE83",
+        "label": "SUPPORT ZONE"
+      }
+    ],
+    "trendlines": [
+      {
+        "start_index": 2,
+        "start_price": 128,
+        "end_index": 39,
+        "end_price": 111,
+        "color": "#111318"
+      }
+    ],
+    "labels": [
+      {"index": 9, "price": 126.5, "text": "LH"},
+      {"index": 19, "price": 122.5, "text": "LH"},
+      {"index": 29, "price": 112.5, "text": "LH"}
+    ],
+    "circles": [
+      {"index": 34, "price": 109.0, "radius_x": 4.0, "radius_y": 3.5, "color": "#D61F1F"}
+    ],
+    "arrows": [
+      {
+        "from_index": 23,
+        "from_price": 114.5,
+        "to_index": 27,
+        "to_price": 108.5,
+        "text": "BREAK OF SUPPORT"
+      },
+      {
+        "from_index": 37,
+        "from_price": 116,
+        "to_index": 34,
+        "to_price": 109,
+        "text": "RETEST"
+      },
+      {
+        "from_index": 42,
+        "from_price": 103,
+        "to_index": 50,
+        "to_price": 91,
+        "text": "CONTINUATION"
+      }
+    ]
+  },
+  "inset": {
+    "title": "DESCENDING STRUCTURE",
+    "points": [[0, 0.9], [1, 0.2], [2, 0.75], [3, 0.25], [4, 0.62], [5, 0.28], [6, 0.5], [7, 0.05]],
+    "support": 0.22
+  }
+}

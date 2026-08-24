@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forex Global Video Pipeline"
+  short_description: "Research-to-video workflow for global Forex"
+  default_prompt: "Use $forex-global-video-pipeline to produce an English Forex short from current competitor research."

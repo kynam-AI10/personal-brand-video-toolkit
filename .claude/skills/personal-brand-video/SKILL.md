@@ -7,7 +7,7 @@ description: Sản xuất video ngắn (dọc 720x1280) xây dựng thương hi�
 
 Pipeline này đã chạy thành công qua hàng chục video thật (ngành trading/tài chính), phần lõi kỹ thuật hoàn toàn generic. Skill này tổng quát hoá lại để dùng cho **ngành hàng bất kỳ** (F&B, bất động sản, làm đẹp, giáo dục, coaching...), chỉ cần đổi brief.
 
-**Ngôn ngữ**: pipeline hiện chỉ hỗ trợ tiếng Việt (Whisper `language="vi"` hardcode trong `transcribe_align_news.py`).
+**Ngôn ngữ**: pipeline hỗ trợ tiếng Việt, tiếng Anh hoặc tự nhận diện. Skill này dùng `--language vi`; pipeline Forex global dùng `--language en`.
 
 **Trước khi bắt đầu**: các API key dùng chung (`HEYGEN_API_KEY`, `PEXELS_API_KEY`, `PIXABAY_API_KEY`) đọc từ `.env` ở root project. Nếu ngành/khách hàng mới dùng **tài khoản HeyGen khác** (không phải cùng subscription hiện tại), phải hỏi user và tự tay đổi `HEYGEN_API_KEY` trong `.env` trước khi chạy — skill không tự động multi-tenant việc này. `PIXABAY_API_KEY` lấy free tại https://pixabay.com/api/docs/ (không giới hạn số request, 100 req/60s) — nếu `.env` chưa có key này, chỉ cần báo user thêm vào trước khi dùng nhánh Pixabay ở bước 5.
 
@@ -73,7 +73,7 @@ ffmpeg -i avatar.mp4 -vf "scale=720:1280,setpts=PTS/1.2" -filter:a "atempo=1.2" 
 ## Bước 3 — Align caption chính xác vào audio
 
 ```powershell
-python scripts/transcribe_align_news.py <dir>/avatar_fast.mp4 <dir>/subtitle_phrases.json <dir>/timestamps.json <dir>/captions_base.ass <dir>/transcript_raw.txt
+python scripts/transcribe_align_news.py <dir>/avatar_fast.mp4 <dir>/subtitle_phrases.json <dir>/timestamps.json <dir>/captions_base.ass <dir>/transcript_raw.txt --language vi
 ```
 
 Script này (đã fully generic, không đụng gì) chạy Whisper word-level, fuzzy-match từng câu trong `subtitle_phrases.json` vào đúng khoảng audio, in ra `match_score` (0-1) mỗi câu. **Câu nào score <0.85 → nghe lại audio đoạn đó**, có thể avatar đọc lệch kịch bản. Nếu `RuntimeError: Could not align phrase` → sửa `spoken` cho khớp thực tế rồi chạy lại.

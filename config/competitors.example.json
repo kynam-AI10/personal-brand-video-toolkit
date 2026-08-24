@@ -1,0 +1,17 @@
+{
+  "market": "global-forex",
+  "language": "en",
+  "lookback_days": 180,
+  "max_results": 100,
+  "max_shorts": 100,
+  "channels": [
+    {
+      "name": "The Secret Mindset",
+      "url": "https://www.youtube.com/@TheSecretMindset"
+    },
+    {
+      "name": "The Rumers",
+      "url": "https://www.youtube.com/@the.rumers"
+    }
+  ]
+}

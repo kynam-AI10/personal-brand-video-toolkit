@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forex Instagram Carousel"
+  short_description: "Square swipe posts in the Forex visual system"
+  default_prompt: "Use $forex-instagram-carousel to turn this approved Forex brief into a square educational carousel."
