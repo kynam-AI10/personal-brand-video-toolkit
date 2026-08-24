@@ -46,6 +46,8 @@ docs: record QA result
 
 Không commit file video/âm thanh/render. Nếu cần chia sẻ media, dùng Drive và đặt link trong file project nhỏ đã được thống nhất.
 
+Blotato, HeyGen, Apify, OAuth và các nền tảng xuất bản phải dùng token trong `.env` local của từng người. Không chia sẻ `.env` giữa hai máy và không đưa token vào JSON spec, prompt, issue hoặc commit.
+
 ## Handoff contract
 
 Research → Script:

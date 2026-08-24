@@ -16,11 +16,26 @@ SELF_TESTS = [
     "validate_video_project.py",
 ]
 FORBIDDEN_MEDIA = {".mp4", ".mov", ".wav", ".mp3"}
+SENSITIVE_KEYS = (
+    "APIFY_API_TOKEN",
+    "HEYGEN_API_KEY",
+    "PEXELS_API_KEY",
+    "PIXABAY_API_KEY",
+    "BLOTATO_API_KEY",
+    "BLOTATO_TOKEN",
+    "ACCESS_TOKEN",
+    "REFRESH_TOKEN",
+    "CLIENT_SECRET",
+    "API_SECRET",
+)
 SECRET_ASSIGNMENT = re.compile(
-    r"(?im)^\s*(APIFY_API_TOKEN|HEYGEN_API_KEY|PEXELS_API_KEY|PIXABAY_API_KEY)\s*=\s*"
+    rf"(?im)^\s*({'|'.join(SENSITIVE_KEYS)})\s*=\s*"
     r"(?:\"[^\"]{12,}\"|'[^']{12,}'|[A-Za-z0-9_-]{12,})\s*$"
 )
 SECRET_PREFIX = re.compile(r"(?i)(apify_api_[A-Za-z0-9_-]{12,}|sk-[A-Za-z0-9_-]{12,})")
+SENSITIVE_FILENAME = re.compile(
+    r"(?i)(^|/)(\.env($|\.)|auth/|credentials?|client_secret|cookies?|tokens?)(/|\.|$)"
+)
 
 
 def run(command: list[str]) -> subprocess.CompletedProcess[str]:
@@ -47,6 +62,8 @@ def main() -> int:
         path = ROOT / relative
         if path.suffix.lower() in FORBIDDEN_MEDIA:
             errors.append(f"Rendered media is tracked: {relative}")
+        if path.name != ".env.example" and SENSITIVE_FILENAME.search(relative.replace("\\", "/")):
+            errors.append(f"Sensitive filename is tracked: {relative}")
         if not path.is_file() or path.name == ".env.example":
             continue
         try:
